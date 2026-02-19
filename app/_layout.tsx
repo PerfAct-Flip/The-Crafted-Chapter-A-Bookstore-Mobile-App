@@ -1,24 +1,42 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import 'react-native-reanimated';
 
-import { useColorScheme } from '@/hooks/use-color-scheme';
+import { AuthProvider } from '../context/AuthContext';
+import { CartProvider } from '../context/CartContext';
 
 export const unstable_settings = {
   anchor: '(tabs)',
 };
 
-export default function RootLayout() {
-  const colorScheme = useColorScheme();
+const HEADER_STYLE = {
+  backgroundColor: '#1a1a2e',
+};
+const HEADER_TITLE_STYLE = {
+  color: '#ECEDEE',
+  fontWeight: '700' as const,
+};
 
+export default function RootLayout() {
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+    <AuthProvider>
+      <CartProvider>
+        <Stack
+          screenOptions={{
+            headerStyle: HEADER_STYLE,
+            headerTitleStyle: HEADER_TITLE_STYLE,
+            headerTintColor: '#E8A87C',
+            contentStyle: { backgroundColor: '#0d0d1a' },
+          }}
+        >
+          <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+          <Stack.Screen name="login" options={{ presentation: 'modal', title: 'Sign In', headerShown: false }} />
+          <Stack.Screen name="register" options={{ presentation: 'modal', title: 'Create Account', headerShown: false }} />
+          <Stack.Screen name="product/[id]" options={{ headerShown: false }} />
+          <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Info' }} />
+        </Stack>
+        <StatusBar style="light" />
+      </CartProvider>
+    </AuthProvider>
   );
 }
